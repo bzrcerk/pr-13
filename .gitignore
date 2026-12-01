@@ -21,3 +21,29 @@ dist-ssr
 *.sln
 *.sw?
 .env
+.env.*
+
+# Generated files
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Credentials and secrets
+.aws/
+.ssh/
+.npmrc
+.netrc
+credentials.json
+credentials.*.json
+service-account*.json
+serviceAccount*.json
+secrets/
+secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
