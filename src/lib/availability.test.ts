@@ -12,8 +12,20 @@ describe('Duration input conversion', () => {
 		expect(checkRequest(time, '60', false, bookings)).toMatchObject({ available: false, reasonCode: 'INVALID_TIME' })
 	})
 
-	it.each(['', '0', '-1', '121', '1.5', '60min', '1e2', 'Infinity', 'NaN', ' 60', '60.0'])('rejects invalid duration %j', (duration) => {
+	it.each(['', '0', '-1', '1.5', '60min', '1e2', 'Infinity', 'NaN', ' 60', '60.0'])('rejects invalid duration %j', (duration) => {
 		expect(checkRequest('11:00', duration, false, bookings)).toMatchObject({ available: false, reasonCode: 'INVALID_DURATION' })
+	})
+
+	it('rejects 121 minutes with the maximum duration message and leaves bookings unchanged', () => {
+		const original = structuredClone(bookings)
+		const result = checkRequest('14:00', '121', false, bookings)
+
+		expect(result).toEqual({
+			available: false,
+			reasonCode: 'INVALID_DURATION',
+			message: 'Enter a positive whole number of minutes. The maximum booking duration is 120 minutes.',
+		})
+		expect(bookings).toEqual(original)
 	})
 
 	it.each([['09:59', '1', 599, 600], ['11:00', '120', 660, 780], ['23:58', '1', 1438, 1439]])('converts %s plus %s minutes', (time, duration, start, end) => {
