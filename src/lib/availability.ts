@@ -25,7 +25,7 @@ export function validateRequest(startTime: string, durationText: string): Valida
 			result: {
 				available: false,
 				reasonCode: 'INVALID_DURATION',
-				message: durationText === '' ? 'Enter a duration from 1 to 120 whole minutes.' : 'Duration must be a whole number from 1 to 120 minutes.',
+				message: durationText === '' ? 'Enter a duration from 1 to 120 whole minutes.' : 'Enter a positive whole number of minutes. The maximum booking duration is 120 minutes.',
 			},
 		}
 	}
